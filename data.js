@@ -20,14 +20,14 @@ window.PORTFOLIO_DATA = {
     headline: "Building scalable data pipelines, calibrated AI agents & analytical systems.",
     roleTagline: "Data Engineering · AI Systems · Analytics",
     availabilityBadge: "Seeking Summer 2027 Internship",
-    availabilityDetail: "Available May – August 2027 · Data Engineering, AI/ML & Analytics Internships",
+    availabilityDetail: "Available now",
     bio: "Graduate data & software builder focused on turning messy real-world datasets and unstructured documents into reliable warehouses, sub-second multi-agent workflows, and interactive decision dashboards.",
     photo: "assets/profile.jpg",
 
     // EDIT: Replace with your real email, phone (optional), location, and resume link
-    email: "rohit.luniya@example.com",
-    location: "United States · Open to Relocation",
-    resumeUrl: "#contact", // EDIT: e.g., "assets/Rohit_Luniya_Resume.pdf"
+    email: "rohitrajendra.luniya@sjsu.edu",
+    location: "San Jose, CA · Open to Relocation",
+    resumeUrl: "assets/Rohit_Luniya_Resume.pdf",
 
     links: {
       github: "https://github.com/rohitl30",
@@ -108,6 +108,44 @@ window.PORTFOLIO_DATA = {
       githubUrl: "https://github.com/rohitl30/EDA-agent",
     },
     {
+      id: "docuquery",
+      title: "DocuQuery — RAG Conversational Search Engine",
+      repoName: "docuquery", // EDIT: replace with exact repo name if different
+      category: "AI & Agents",
+      year: "2025", // EDIT: confirm project year
+      kind: "Original",
+      featured: true,
+      metricBadge: "+35% Accuracy vs. Baseline LLM",
+      summary:
+        "End-to-end Retrieval-Augmented Generation (RAG) search platform where users upload documents and query them interactively for grounded, context-aware answers.",
+      highlights: [
+        "Improved response accuracy by 35% over a baseline LLM chatbot by implementing a RAG pipeline with LangChain, Hugging Face embeddings, and OpenAI GPT APIs.",
+        "Combined vector-based retrieval with hybrid search ranking and evaluated generated answers directly against the baseline model.",
+        "Built the full-stack application using FastAPI, React, and MongoDB for document uploads and conversational search.",
+      ],
+      tech: ["Python", "RAG", "LangChain", "Hugging Face", "OpenAI APIs", "FastAPI", "React", "MongoDB"],
+      githubUrl: "https://github.com/rohitl30", // EDIT: add direct repo link if public
+    },
+    {
+      id: "taskmind",
+      title: "TaskMind — Agentic AI Workflow Orchestrator",
+      repoName: "taskmind", // EDIT: replace with exact repo name if different
+      category: "AI & Agents",
+      year: "2025", // EDIT: confirm project year
+      kind: "Original",
+      featured: true,
+      metricBadge: "40% Less Manual Research Effort",
+      summary:
+        "Agentic AI orchestrator built with LangGraph and LangChain that automates multi-step business intelligence research across web search, APIs, and databases.",
+      highlights: [
+        "Reduced manual research effort by 40% in early testing by orchestrating autonomous tool use across web search, external APIs, and database queries.",
+        "Engineered multi-step agent workflows using LangGraph and LangChain agents for structured business intelligence tasks.",
+        "Deployed on Google Cloud Platform (GCP) with a React dashboard that visualizes agent reasoning paths for transparent result tracking.",
+      ],
+      tech: ["Python", "LangGraph", "LangChain", "Multi-Agent Systems", "GCP", "React"],
+      githubUrl: "https://github.com/rohitl30", // EDIT: add direct repo link if public
+    },
+    {
       id: "tesla-autopilot-data",
       title: "Tesla Model 3 Autopilot Telemetry & DriveLab BI",
       repoName: "Tesla-Model-3-Autopilot-On-road-Data",
@@ -133,7 +171,7 @@ window.PORTFOLIO_DATA = {
       category: "Data Engineering",
       year: "2026",
       kind: "Original",
-      featured: true,
+      featured: false,
       metricBadge: "Bronze → Silver → Gold",
       summary:
         "Scalable cloud Data Lakehouse implementing Bronze, Silver, and Gold Medallion Architecture layers using Databricks, PySpark, Spark SQL, and Delta Lake.",
@@ -171,7 +209,7 @@ window.PORTFOLIO_DATA = {
       category: "Analytics & BI",
       year: "2026",
       kind: "Original",
-      featured: true,
+      featured: false,
       metricBadge: "26.54% Churn Drivers Uncovered",
       summary:
         "Comprehensive exploratory data analysis in Python uncovering demographic, service, contract, and payment drivers behind telecom customer attrition.",
@@ -283,7 +321,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       group: "AI Systems & Agents",
-      items: ["Python", "Multi-Agent Systems", "Anthropic API", "Drex AI", "Nace NDI", "Agent Guardrails"],
+      items: ["Python", "Multi-Agent Systems", "RAG", "LangChain", "LangGraph", "Anthropic API", "OpenAI APIs", "Drex AI", "Nace NDI", "Agent Guardrails"],
     },
     {
       group: "Analytics, Stats & BI",
@@ -291,36 +329,45 @@ window.PORTFOLIO_DATA = {
     },
     {
       group: "Backend & Web Engineering",
-      items: ["Flask", "MongoDB", "React 18", "JavaScript", "GraphQL", "Docker", "Kotlin"],
+      items: ["FastAPI", "Flask", "MongoDB", "React", "React 18", "JavaScript", "GraphQL", "GCP", "Docker", "Kotlin"],
     },
   ],
 
   // EDIT: Fill in your exact University, Degree, GPA, and Coursework from your LinkedIn/Resume
   education: [
     {
-      degree: "Master of Science in Data Analytics / Data Science", // EDIT: Exact degree name
-      institution: "Your University (Edit in data.js)", // EDIT: e.g., San José State University
-      period: "Expected May 2027 · Seeking Summer 2027 Internship",
+      degree: "Master of Science, Applied Data Intelligence",
+      institution: "San José State University · San Jose, CA",
+      period: "Expected May 2028",
       details:
-        "Relevant Coursework: DATA 201 (Database Technologies & SQL Systems), DATA 230 (Data Visualization & Exploratory Data Analysis).",
+        "Relevant Coursework: Database Systems (DATA 201), Data Visualization & EDA (DATA 230), Data Mining & Data Warehousing, Applied Statistics, Foundations of Data Science, Cloud Computing.",
     },
     {
-      degree: "Bachelor's Degree in Computer Science / Engineering", // EDIT: Exact undergrad degree or remove
-      institution: "Your Undergraduate University (Edit in data.js)", // EDIT: Your undergrad college
-      period: "2020 – 2024", // EDIT: Your dates
-      details: "Foundation in data structures, databases, web engineering, and software design.",
+      degree: "Master of Science, Computer Science",
+      institution: "Fergusson College · Pune, India",
+      period: "Completed Apr 2024",
+      details:
+        "Relevant Coursework: Data Structures & Algorithms, Operating Systems, Object-Oriented Programming, Cyber Security, Data Analytics.",
+    },
+    {
+      degree: "Bachelor of Science, Computer Science",
+      institution: "University of Pune · Pune, India",
+      period: "Completed Apr 2019",
+      details:
+        "Foundation in computer science, databases, algorithms, and software engineering.",
     },
   ],
 
-  // EDIT: Add your internships, part-time roles, or research assistantships from LinkedIn
-  experience: [
+ experience: [
     {
-      role: "Software / Frontend Developer (Edit in data.js)", // EDIT: Your past role or internship
-      company: "Company or Organization Name", // EDIT: Company name
-      period: "2024", // EDIT: Dates
+      role: "Software and Data Science Intern",
+      company: "PearlRain Digital",
+      period: "Feb 2024 – Dec 2024",
       bullets: [
-        "Built responsive React 18 web interfaces and API-driven healthcare/e-commerce workflows (see Neuberg & Anand repositories).",
-        "Replace or expand these bullet points inside data.js with your exact resume achievements and metrics.",
+        "Increased new client acquisition by 15% and user engagement by 25% within six months by designing, deploying, and evaluating a Python predictive recommendation system matching product features to hospital needs.",
+        "Reduced prospect analysis time by 40% by building an LLM-powered conversational analytics tool for querying hospital profiles, competitor benchmarks, and market opportunities in natural language.",
+        "Built an end-to-end ETL pipeline unifying 200+ data sources for targeted prospecting, and created interactive marketing dashboards that improved campaign click-through rates by 30%.",
+        "Led a team of 6 interns across Flask, MongoDB, and REST API modules to deliver 200+ hospital portals and microsites with 100% on-time delivery.",
       ],
     },
     {
