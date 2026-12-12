@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rohit Luniya — Data Engineering, AI Systems & Analytics Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive engineering & data portfolio of Rohit Luniya — Data Engineering, Calibrated AI Agents, SQL Warehouses, and Analytics. Open for Summer 2027 Internships."
+    />
+    <meta property="og:title" content="Rohit Luniya — Portfolio (Summer 2027 Internship)" />
+    <meta
+      property="og:description"
+      content="Explore 11 engineering, data lakehouse, SQL telemetry, and multi-agent AI projects by Rohit Luniya."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts: Clean geometric grotesk + crisp monospace -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Scroll Progress Hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Subtle Ambient Light Grid Backdrop -->
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Home">
+          <span class="brand-mark" id="brand-initials">RL</span>
+          <span class="brand-name" id="brand-name">Rohit Luniya</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#background" class="nav-link">Background</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#contact" class="status-pill" title="Open to Summer 2027 Internships">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="nav-availability">Summer 2027 Intern</span>
+          </a>
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="cmd-open-btn"
+            aria-label="Open quick navigation command palette"
+            title="Quick Jump (Ctrl+K)"
+          >
+            <span class="cmd-label">Jump</span>
+            <kbd>⌘K</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <div class="eyebrow-row">
+              <span class="availability-banner">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-availability">Seeking Summer 2027 Internship</span>
+              </span>
+              <span class="role-tag" id="hero-role-tagline">Data Engineering · AI Systems · Analytics</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-headline">
+              Building scalable data pipelines, calibrated AI agents & analytical systems.
+            </h1>
+
+            <p class="hero-bio" id="hero-bio"></p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore All Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary" id="hero-resume-btn">
+                <span>Contact & Resume</span>
+              </a>
+              <button type="button" class="btn btn-ghost" id="copy-email-hero">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+
+            <div class="hero-links" id="hero-social-links"></div>
+          </div>
+
+          <div class="hero-portrait-wrap reveal" style="--delay: 120ms">
+            <div class="portrait-card spotlight-card">
+              <div class="portrait-frame">
+                <img
+                  id="hero-photo"
+                  src="assets/profile.jpg"
+                  alt="Portrait of Rohit Luniya"
+                  loading="eager"
+                />
+              </div>
+              <div class="portrait-meta">
+                <div>
+                  <div class="portrait-name" id="portrait-name">Rohit Luniya</div>
+                  <div class="portrait-loc" id="portrait-location">United States · Open to Relocation</div>
+                </div>
+                <span class="portrait-chip">2027 Intern</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact Metrics Strip -->
+      <section class="metrics-section" aria-label="Key project metrics">
+        <div class="container">
+          <div class="metrics-grid reveal" id="metrics-grid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Projects Section -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">GitHub Portfolio · rohitl30</span>
+              <h2 class="section-title">Selected & All GitHub Projects</h2>
+              <p class="section-subtitle">
+                Every public repository from GitHub — filter by discipline, search by stack, or click any card for architecture & benchmarks.
+              </p>
+            </div>
+            <div class="project-search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="project-search"
+                class="project-search"
+                placeholder="Search Python, SQL, Spark, Drex..."
+                aria-label="Filter projects by keyword or technology"
+              />
+            </div>
+          </div>
+
+          <!-- Filter Tabs + Active Skill Indicator -->
+          <div class="filter-bar reveal">
+            <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Project categories"></div>
+            <div class="active-skill-pill hidden" id="active-skill-banner">
+              <span>Skill filter: <strong id="active-skill-name"></strong></span>
+              <button type="button" id="clear-skill-filter" aria-label="Clear skill filter">×</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+          <div class="empty-state hidden" id="projects-empty">
+            <p>No repositories match your current filter. Try clearing the search or category filter.</p>
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Skills & Architecture Matrix -->
+      <section class="section section-tinted" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Technical Stack</span>
+              <h2 class="section-title">Tools & Systems Architecture</h2>
+              <p class="section-subtitle">
+                Click any technology badge to filter matching projects in the portfolio above.
+              </p>
+            </div>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Background: Education & Experience -->
+      <section class="section" id="background">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="section-kicker">Background</span>
+              <h2 class="section-title">Education & Experience</h2>
+              <p class="section-subtitle">
+                Targeting <strong>Summer 2027 Internships</strong> across Data Engineering, AI Systems, and Analytics.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-columns">
+            <div class="timeline-col reveal">
+              <h3 class="timeline-heading">
+                <span class="heading-dot"></span>
+                Education
+              </h3>
+              <div class="timeline-list" id="education-list"></div>
+            </div>
+
+            <div class="timeline-col reveal" style="--delay: 100ms">
+              <h3 class="timeline-heading">
+                <span class="heading-dot"></span>
+                Experience & Hackathons
+              </h3>
+              <div class="timeline-list" id="experience-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recruiter Contact CTA -->
+      <section class="section section-cta" id="contact">
+        <div class="container">
+          <div class="cta-card spotlight-card reveal">
+            <div class="cta-left">
+              <span class="availability-banner">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="cta-availability">Open for Summer 2027 Internships</span>
+              </span>
+              <h2 class="cta-title">Let’s build something reliable together.</h2>
+              <p class="cta-desc" id="cta-desc">
+                Looking for a Summer 2027 intern who can model million-row SQL warehouses, ship Spark/Delta Lake pipelines, and engineer sub-second AI workflows? I’d love to connect.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="copy-email-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span id="cta-email-text">rohit.luniya@example.com</span>
+              </button>
+              <div class="cta-secondary-row">
+                <a id="cta-linkedin" href="https://www.linkedin.com/in/rohit-luniya/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  LinkedIn ↗
+                </a>
+                <a id="cta-github" href="https://github.com/rohitl30" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="footer-year"></span> <span id="footer-name">Rohit Luniya</span> · Built to go live anywhere.</span>
+        <span class="footer-hint">Press <kbd>⌘K</kbd> or <kbd>Ctrl+K</kbd> for quick navigation</span>
+      </div>
+    </footer>
+
+    <!-- Project Case Study Modal -->
+    <div class="modal-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel" id="modal-panel">
+        <div class="modal-top">
+          <div class="modal-badges" id="modal-badges"></div>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-section">
+          <h4>Engineering Highlights & Outcomes</h4>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4>Tech Stack</h4>
+          <div class="modal-tech" id="modal-tech"></div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="modal-repo-path" id="modal-repo-path"></span>
+          <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            View Repository on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <div class="modal-backdrop hidden" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div class="cmd-panel">
+        <div class="cmd-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" id="cmd-input" placeholder="Jump to project, section, or action..." autocomplete="off" />
+          <kbd class="cmd-esc">ESC</kbd>
+        </div>
+        <div class="cmd-list" id="cmd-list"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
