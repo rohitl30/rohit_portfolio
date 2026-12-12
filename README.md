@@ -1,44 +1,33 @@
 # Rohit Luniya — Interactive Portfolio
 
-A minimal, light-mode, zero-build portfolio ready to deploy anywhere and easy to edit in one file.
+**Live Site:** [https://rohitl30.github.io/rohit_portfolio/](https://rohitl30.github.io/rohit_portfolio/)  
+**Status:** Open for **Summer 2027 Internships** (Data Engineering, AI Systems & Analytics)
 
-## Quick Customization (No Coding Setup Needed)
+A minimal, light-mode, zero-build portfolio showcasing all repositories from [github.com/rohitl30](https://github.com/rohitl30) with category filters, keyword search, interactive case-study modals, and a `⌘K` / `Ctrl+K` quick-navigation palette.
+
+## Quick Customization (`data.js`)
 
 Open **`data.js`** in any editor (VS Code, Notepad, or GitHub's web editor) to update:
-- **Profile & Contact**: `email`, `location`, `headline`, `bio`, `resumeUrl` (drop your PDF into `assets/resume.pdf` and set `resumeUrl: "assets/resume.pdf"`).
+- **Profile & Contact**: `email`, `location`, `headline`, `bio`, `resumeUrl` (place your PDF in `assets/resume.pdf` and set `resumeUrl: "assets/resume.pdf"`).
 - **Education & Experience**: Replace the `EDIT:` fields with your university, degree, GPA, and past roles from your LinkedIn/resume.
-- **Projects**: All 11 repositories from `github.com/rohitl30` are already included; add or reorder items in `projects`.
+- **Projects**: Add, edit, or reorder entries in `projects`.
 - **Colors / Theme**: Adjust CSS variables at the top of `styles.css` (`:root`).
 
-## Preview Locally
+## Preview Locally (Command Prompt)
 
-You can open `index.html` directly in your browser, or run a local static server:
-
-```powershell
+```bat
 cd C:\Users\rohit\.gemini\antigravity\scratch\rohit-portfolio
 python -m http.server 8080
 ```
 
 Then visit `http://localhost:8080`.
 
-## Go Live in 2 Minutes (Free)
+## Push Updates to Live Site (`rohit_portfolio`)
 
-### Option 1: GitHub Pages (`https://rohitl30.github.io`)
-1. Create a public repository on GitHub named **`rohitl30.github.io`**.
-2. Push this folder to the `main` branch:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Launch interactive portfolio"
-   git branch -M main
-   git remote add origin https://github.com/rohitl30/rohitl30.github.io.git
-   git push -u origin main
-   ```
-3. In GitHub **Settings → Pages**, ensure **Deploy from a branch** is set to `main` / `/ (root)`. Your site goes live at `https://rohitl30.github.io`.
+```bat
+git add .
+git commit -m "Update portfolio details"
+git push origin main
+```
 
-### Option 2: Netlify Drop (Fastest — 30 Seconds)
-1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Drag and drop the `rohit-portfolio` folder onto the page to get a live HTTPS URL immediately.
-
-### Option 3: Vercel
-1. Run `npx vercel` inside `rohit-portfolio` (or import the GitHub repo at [vercel.com/new](https://vercel.com/new)).
+GitHub Pages automatically updates `https://rohitl30.github.io/rohit_portfolio/` within ~1 minute.
