@@ -1,7 +1,8 @@
 /**
  * ============================================================================
- *  ROHIT LUNIYA — PORTFOLIO INTERACTIVITY & RENDERER
- *  Reads all content from window.PORTFOLIO_DATA (defined in data.js).
+ *  ROHIT LUNIYA — PORTFOLIO INTERACTIVITY, LIVE SYNC & RENDERER
+ *  Curated data: window.PORTFOLIO_DATA (data.js)
+ *  Nightly live feed: data/repos_feed.json (auto-synced by GitHub Actions)
  * ============================================================================
  */
 (function () {
@@ -14,9 +15,10 @@
     category: "All",
     search: "",
     skillFilter: null,
+    feed: null,
+    projects: [...DATA.projects],
   };
 
-  // Safe HTML escaping helper
   const esc = (str) =>
     String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -25,8 +27,18 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+  const formatInlineCode = (str) =>
+    esc(str).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function formatRelativeDate(isoStr) {
+    if (!isoStr) return "";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
 
   /* --------------------------------------------------------------------------
      Toast Helper
@@ -48,6 +60,101 @@
       showToast(`Copied ${email} to clipboard`);
     } catch {
       showToast(`Email: ${email}`);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Live Feed Integration (data/repos_feed.json)
+     -------------------------------------------------------------------------- */
+  function mergeLiveFeed(feed) {
+    state.feed = feed;
+    const curatedMap = new Map(DATA.projects.map((p) => [p.repoName.toLowerCase(), p]));
+    const liveByName = new Map((feed.repos || []).map((r) => [r.name.toLowerCase(), r]));
+
+    // Skip archived/removed helper duplicates already intentionally hidden
+    const hiddenRepos = new Set(["claudewar-drex"]);
+
+    // Enrich curated projects with live pushedAt, stars, CI status, topics
+    const merged = DATA.projects.map((p) => {
+      const live = liveByName.get(p.repoName.toLowerCase());
+      if (!live) return p;
+      return {
+        ...p,
+        stars: live.stars,
+        pushedAt: live.pushedAt,
+        ci: live.ci || null,
+        language: live.language,
+        topics: live.topics || [],
+        readmeFlags: live.readme || null,
+      };
+    });
+
+    // Auto-surface any NEW public non-fork repo discovered on GitHub
+    (feed.repos || []).forEach((r) => {
+      const key = r.name.toLowerCase();
+      if (curatedMap.has(key) || hiddenRepos.has(key) || r.isFork) return;
+      merged.push({
+        id: `auto-${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+        title: r.name.replace(/[-_]+/g, " "),
+        repoName: r.name,
+        category: "Auto-Synced",
+        year: r.pushedAt ? String(new Date(r.pushedAt).getUTCFullYear()) : "2026",
+        kind: "New · GitHub Sync",
+        featured: false,
+        autoDiscovered: true,
+        metricBadge: r.ci?.conclusion === "success" ? "CI Passing · Auto-Discovered" : "Auto-Discovered from GitHub",
+        summary:
+          r.description ||
+          r.readme?.excerpt ||
+          "Newly published public repository automatically discovered from github.com/rohitl30.",
+        highlights: [
+          r.description || "Repository metadata automatically synced from GitHub REST API.",
+          r.language ? `Primary language detected: ${r.language}` : "Public repository under rohitl30.",
+        ],
+        limitations: [
+          "Auto-discovered card — detailed KPIs and curated case study will be added on the next review pass.",
+        ],
+        tech: r.topics && r.topics.length ? r.topics.slice(0, 8) : [r.language || "Code"],
+        githubUrl: r.url,
+        stars: r.stars,
+        pushedAt: r.pushedAt,
+        ci: r.ci || null,
+        language: r.language,
+      });
+    });
+
+    state.projects = merged;
+
+    // Update sync status bar
+    const stats = feed.stats || {};
+    const syncedDate = formatRelativeDate(feed.lastSyncedAt);
+    const metaParts = [];
+    if (stats.totalPublicInclPortfolio) metaParts.push(`${stats.totalPublicInclPortfolio} public repos`);
+    if (typeof stats.passingCi === "number") metaParts.push(`${stats.passingCi} passing CI`);
+    if (syncedDate) metaParts.push(`Last synced ${syncedDate}`);
+    const metaEl = $("#sync-meta-text");
+    if (metaEl) metaEl.textContent = metaParts.join(" · ") || "Live GitHub feed loaded";
+
+    // Update dynamic metric counters if present
+    DATA.metrics.forEach((m) => {
+      if (m.dynamicKey && stats[m.dynamicKey] != null) {
+        m.value = stats[m.dynamicKey];
+      }
+    });
+    renderMetrics(true);
+    renderFilterTabs();
+    renderProjects();
+  }
+
+  async function loadLiveFeed() {
+    try {
+      const resp = await fetch("data/repos_feed.json", { cache: "no-cache" });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const feed = await resp.json();
+      mergeLiveFeed(feed);
+    } catch {
+      const metaEl = $("#sync-meta-text");
+      if (metaEl) metaEl.textContent = "Showing curated snapshot · nightly sync active on GitHub Pages";
     }
   }
 
@@ -84,7 +191,6 @@
     $("#cta-linkedin").href = p.links.linkedin;
     $("#cta-github").href = p.links.github;
 
-    // Social chips under hero
     $("#hero-social-links").innerHTML = `
       <a class="social-chip" href="${esc(p.links.github)}" target="_blank" rel="noopener noreferrer">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -107,12 +213,14 @@
   /* --------------------------------------------------------------------------
      2. Metrics Strip with Animated Counters
      -------------------------------------------------------------------------- */
-  function renderMetrics() {
+  function renderMetrics(skipAnim = false) {
     const grid = $("#metrics-grid");
     grid.innerHTML = DATA.metrics
       .map((m, idx) => {
         const display = m.textValue
           ? esc(m.textValue)
+          : skipAnim
+          ? `${Number(m.value).toFixed(m.decimals || 0)}${esc(m.suffix || "")}`
           : `<span class="count-num" data-target="${m.value}" data-decimals="${m.decimals || 0}" data-suffix="${esc(m.suffix || "")}">0</span>`;
         return `
           <div class="metric-card spotlight-card" style="--delay:${idx * 60}ms">
@@ -123,6 +231,7 @@
         `;
       })
       .join("");
+    bindSpotlights();
   }
 
   function animateCounter(el) {
@@ -131,14 +240,13 @@
     const target = parseFloat(el.dataset.target);
     const decimals = parseInt(el.dataset.decimals || "0", 10);
     const suffix = el.dataset.suffix || "";
-    const duration = 900;
+    const duration = 850;
     const start = performance.now();
 
     function frame(now) {
       const t = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3);
-      const val = (target * eased).toFixed(decimals);
-      el.textContent = `${val}${suffix}`;
+      el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
       if (t < 1) requestAnimationFrame(frame);
       else el.textContent = `${target.toFixed(decimals)}${suffix}`;
     }
@@ -146,11 +254,14 @@
   }
 
   /* --------------------------------------------------------------------------
-     3. Interactive Projects Grid & Filtering
+     3. Interactive Projects Grid & Role/Category Filtering
      -------------------------------------------------------------------------- */
   function getCategories() {
-    const counts = { All: DATA.projects.length };
-    DATA.projects.forEach((p) => {
+    const counts = {
+      All: state.projects.length,
+      Featured: state.projects.filter((p) => p.featured).length,
+    };
+    state.projects.forEach((p) => {
       counts[p.category] = (counts[p.category] || 0) + 1;
     });
     return Object.entries(counts);
@@ -186,20 +297,35 @@
 
   function getFilteredProjects() {
     const q = state.search.trim().toLowerCase();
-    return DATA.projects.filter((p) => {
-      const matchesCat = state.category === "All" || p.category === state.category;
+    return state.projects.filter((p) => {
+      const matchesCat =
+        state.category === "All" ||
+        (state.category === "Featured" ? Boolean(p.featured) : p.category === state.category);
       const matchesSkill =
         !state.skillFilter ||
-        p.tech.some((t) => t.toLowerCase().includes(state.skillFilter.toLowerCase()));
+        p.tech.some((t) => t.toLowerCase().includes(state.skillFilter.toLowerCase())) ||
+        (p.topics || []).some((t) => t.toLowerCase().includes(state.skillFilter.toLowerCase()));
       const matchesSearch =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.repoName.toLowerCase().includes(q) ||
         p.summary.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
-        p.tech.some((t) => t.toLowerCase().includes(q));
+        p.tech.some((t) => t.toLowerCase().includes(q)) ||
+        (p.topics || []).some((t) => t.toLowerCase().includes(q));
       return matchesCat && matchesSkill && matchesSearch;
     });
+  }
+
+  function ciBadgeHtml(ci) {
+    if (!ci || !ci.conclusion) return "";
+    if (ci.conclusion === "success") {
+      return `<span class="ci-badge ci-pass" title="Latest GitHub Actions CI passed">● CI Passing</span>`;
+    }
+    if (ci.conclusion === "failure") {
+      return `<span class="ci-badge ci-fail" title="Latest GitHub Actions CI failed">● CI Failing</span>`;
+    }
+    return "";
   }
 
   function renderProjects() {
@@ -207,7 +333,6 @@
     const empty = $("#projects-empty");
     const items = getFilteredProjects();
 
-    // Update active skill banner
     const skillBanner = $("#active-skill-banner");
     if (state.skillFilter) {
       skillBanner.classList.remove("hidden");
@@ -216,7 +341,6 @@
       skillBanner.classList.add("hidden");
     }
 
-    // Sync skill button active states
     $$(".skill-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.skill === state.skillFilter);
     });
@@ -232,18 +356,19 @@
       .map((p, i) => {
         const visibleTech = p.tech.slice(0, 4);
         const extra = p.tech.length - visibleTech.length;
+        const ciHtml = ciBadgeHtml(p.ci);
         return `
           <article
-            class="project-card spotlight-card ${p.featured ? "is-featured" : ""}"
+            class="project-card spotlight-card ${p.featured ? "is-featured" : ""} ${p.autoDiscovered ? "is-auto" : ""}"
             data-id="${esc(p.id)}"
             tabindex="0"
             role="button"
             aria-label="Open details for ${esc(p.title)}"
-            style="animation-delay: ${Math.min(i * 40, 280)}ms"
+            style="animation-delay: ${Math.min(i * 35, 280)}ms"
           >
             <div class="card-top">
-              <span class="card-cat">${esc(p.category)}</span>
-              <span class="card-meta-right">${esc(p.year)} · ${esc(p.kind)}</span>
+              <span class="card-cat ${p.autoDiscovered ? "card-auto-badge" : ""}">${esc(p.category)}</span>
+              <span class="card-meta-right">${ciHtml || `${esc(p.year)} · ${esc(p.kind)}`}</span>
             </div>
 
             <h3 class="card-title">${esc(p.title)}</h3>
@@ -272,7 +397,6 @@
       })
       .join("");
 
-    // Bind card open & spotlight tracking
     $$(".project-card").forEach((card) => {
       const open = () => openProjectModal(card.dataset.id);
       card.addEventListener("click", open);
@@ -365,19 +489,42 @@
      6. Project Case Study Modal
      -------------------------------------------------------------------------- */
   function openProjectModal(projectId) {
-    const project = DATA.projects.find((p) => p.id === projectId);
+    const project = state.projects.find((p) => p.id === projectId);
     if (!project) return;
 
     $("#modal-badges").innerHTML = `
       <span class="card-cat">${esc(project.category)}</span>
       <span class="tech-pill">${esc(project.year)} · ${esc(project.kind)}</span>
       ${project.metricBadge ? `<span class="card-metric">${esc(project.metricBadge)}</span>` : ""}
+      ${ciBadgeHtml(project.ci)}
     `;
     $("#modal-title").textContent = project.title;
+
+    const metaParts = [];
+    if (project.pushedAt) metaParts.push(`Updated ${formatRelativeDate(project.pushedAt)}`);
+    if (project.language) metaParts.push(project.language);
+    if (typeof project.stars === "number" && project.stars > 0) metaParts.push(`★ ${project.stars}`);
+    const metaRow = $("#modal-meta-row");
+    if (metaRow) {
+      metaRow.textContent = metaParts.join(" · ");
+      metaRow.classList.toggle("hidden", metaParts.length === 0);
+    }
+
     $("#modal-summary").textContent = project.summary;
-    $("#modal-highlights").innerHTML = project.highlights
-      .map((h) => `<li>${esc(h)}</li>`)
+    $("#modal-highlights").innerHTML = (project.highlights || [])
+      .map((h) => `<li>${formatInlineCode(h)}</li>`)
       .join("");
+
+    const limWrap = $("#modal-limitations-wrap");
+    const limList = $("#modal-limitations");
+    if (project.limitations && project.limitations.length) {
+      limWrap.classList.remove("hidden");
+      limList.innerHTML = project.limitations.map((l) => `<li>${formatInlineCode(l)}</li>`).join("");
+    } else {
+      limWrap.classList.add("hidden");
+      limList.innerHTML = "";
+    }
+
     $("#modal-tech").innerHTML = project.tech
       .map((t) => `<span class="tech-pill">${esc(t)}</span>`)
       .join("");
@@ -398,6 +545,7 @@
      -------------------------------------------------------------------------- */
   function getCommandItems() {
     const base = [
+      { label: "Filter: Featured Flagship Repos", sub: "Filter", run: () => { state.category = "Featured"; renderFilterTabs(); renderProjects(); $("#projects").scrollIntoView({ behavior: "smooth" }); } },
       { label: "Go to Projects", sub: "Section", run: () => $("#projects").scrollIntoView({ behavior: "smooth" }) },
       { label: "Go to Technical Skills", sub: "Section", run: () => $("#skills").scrollIntoView({ behavior: "smooth" }) },
       { label: "Go to Background & Education", sub: "Section", run: () => $("#background").scrollIntoView({ behavior: "smooth" }) },
@@ -406,7 +554,7 @@
       { label: "Open GitHub Profile", sub: "External", run: () => window.open(DATA.profile.links.github, "_blank", "noopener") },
       { label: "Open LinkedIn Profile", sub: "External", run: () => window.open(DATA.profile.links.linkedin, "_blank", "noopener") },
     ];
-    const projectItems = DATA.projects.map((p) => ({
+    const projectItems = state.projects.map((p) => ({
       label: p.title,
       sub: `${p.category} · ${p.year}`,
       run: () => openProjectModal(p.id),
@@ -496,7 +644,6 @@
 
     $$(".reveal").forEach((el) => revealObs.observe(el));
 
-    // Scroll progress bar & header shadow & active nav link
     const sections = ["projects", "skills", "background", "contact"];
     window.addEventListener(
       "scroll",
@@ -520,9 +667,6 @@
     );
   }
 
-  /* --------------------------------------------------------------------------
-     Initialize Everything
-     -------------------------------------------------------------------------- */
   function init() {
     renderProfile();
     renderMetrics();
@@ -532,8 +676,8 @@
     renderBackground();
     bindSpotlights();
     setupObservers();
+    loadLiveFeed();
 
-    // Search & filter resets
     $("#project-search").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderProjects();
@@ -553,13 +697,11 @@
       renderProjects();
     });
 
-    // Modal handlers
     $("#modal-close").addEventListener("click", closeProjectModal);
     $("#project-modal").addEventListener("click", (e) => {
       if (e.target === $("#project-modal")) closeProjectModal();
     });
 
-    // Command palette handlers
     $("#cmd-open-btn").addEventListener("click", openCmdModal);
     $("#cmd-modal").addEventListener("click", (e) => {
       if (e.target === $("#cmd-modal")) closeCmdModal();

@@ -1,0 +1,38 @@
+name: Nightly Portfolio GitHub Sync
+
+on:
+  schedule:
+    # 06:00 UTC = 10:00 PM PST (11:00 PM PDT during daylight saving time).
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-repos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync public GitHub repositories
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_github_repos.py --username rohitl30 --output data/repos_feed.json
+
+      - name: Commit updated feed if changed
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/repos_feed.json
+          git diff --cached --quiet && echo "Nothing to commit." && exit 0
+          git commit -m "chore(sync): update GitHub repository feed [skip ci]"
+          git push

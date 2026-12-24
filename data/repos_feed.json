@@ -1,0 +1,487 @@
+{
+  "username": "rohitl30",
+  "schedule": "Daily at 10:00 PM PST (cron: 0 6 * * * UTC)",
+  "lastSyncedAt": "2026-12-24T05:11:13Z",
+  "stats": {
+    "publicRepos": 16,
+    "originalRepos": 13,
+    "passingCi": 5,
+    "totalPublicInclPortfolio": 17
+  },
+  "repos": [
+    {
+      "name": "physical-ai-cosmos-reason-eval",
+      "fullName": "rohitl30/physical-ai-cosmos-reason-eval",
+      "url": "https://github.com/rohitl30/physical-ai-cosmos-reason-eval",
+      "description": "Physical reasoning & physics-violation evaluation suite targeting NVIDIA Cosmos-Reason2 (2B/8B) and Cosmos3-Edge: 48 rendered scenarios across 6 categories, failure taxonomy, calibration, edge frame budgets, Colab GPU notebooks.",
+      "topics": [
+        "cosmos",
+        "edge-ai",
+        "evaluation",
+        "fastapi",
+        "nvidia",
+        "physical-ai",
+        "python",
+        "robotics",
+        "vlm",
+        "world-models"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-24T04:33:42Z",
+      "pushedAt": "2026-12-24T04:35:53Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/physical-ai-cosmos-reason-eval/actions/runs/51510420632"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Reproducible evaluation harness, synthetic 2D physical-reasoning benchmark, failure-mode taxonomy, and analytical edge/GPU frame-budget planner for NVIDIA Cosmos Reason physical AI vision-language models (`nvidia/Cosmos-\u2026"
+      }
+    },
+    {
+      "name": "physical-ai-vla-bench",
+      "fullName": "rohitl30/physical-ai-vla-bench",
+      "url": "https://github.com/rohitl30/physical-ai-vla-bench",
+      "description": "Cross-model open-source VLA benchmark (Octo, SmolVLA, NVIDIA GR00T-N1.7-3B, OpenVLA-7B): action-head latency/jerk microbenchmarks, sync vs async control loops, Jetson/GPU edge-fit matrix, FastAPI, Docker, CI.",
+      "topics": [
+        "benchmarking",
+        "edge-ai",
+        "groot",
+        "octo",
+        "openvla",
+        "physical-ai",
+        "python",
+        "robotics",
+        "smolvla",
+        "vla"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-24T04:33:36Z",
+      "pushedAt": "2026-12-24T04:34:36Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/physical-ai-vla-bench/actions/runs/51510233068"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Cross-architecture Vision-Language-Action (VLA) benchmarking suite comparing modern robotics foundation models across three evidence tiers:"
+      }
+    },
+    {
+      "name": "llm-serving-accel-bench",
+      "fullName": "rohitl30/llm-serving-accel-bench",
+      "url": "https://github.com/rohitl30/llm-serving-accel-bench",
+      "description": "Apples-to-apples LLM serving & multi-accelerator benchmark suite (Qwen2.5 0.5B/3B/7B): HBM/KV math, 10x10 precision compatibility matrix, roofline, prefix caching, disaggregated P/D, Colab GPU/TPU/ROCm notebooks.",
+      "topics": [
+        "benchmarking",
+        "disaggregated-serving",
+        "gpu",
+        "llm-inference",
+        "ml-systems",
+        "python",
+        "quantization",
+        "rocm",
+        "tpu",
+        "vllm"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-24T04:00:59Z",
+      "pushedAt": "2026-12-24T04:08:02Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/llm-serving-accel-bench/actions/runs/51506379366"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Cross-accelerator LLM serving benchmark engine, exact GQA HBM/VRAM feasibility planner, precision \u00d7 accelerator compatibility matrix, analytical prefill/decode roofline model, and disaggregated prefill/decode (P/D) KV-tr\u2026"
+      }
+    },
+    {
+      "name": "two-tower-recsys",
+      "fullName": "rohitl30/two-tower-recsys",
+      "url": "https://github.com/rohitl30/two-tower-recsys",
+      "description": "Two-stage recommender system on MovieLens-100K: PyTorch Two-Tower neural retrieval (InfoNCE + FAISS) + LightGBM LambdaMART reranker, cold-start evals, FastAPI & Docker.",
+      "topics": [
+        "faiss",
+        "fastapi",
+        "learning-to-rank",
+        "lightgbm",
+        "mlops",
+        "movielens",
+        "python",
+        "pytorch",
+        "recommendation-system",
+        "two-tower"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-24T03:33:39Z",
+      "pushedAt": "2026-12-24T03:54:26Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/two-tower-recsys/actions/runs/51504418666"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "An end-to-end, production-style two-stage recommendation system built with PyTorch, FAISS, LightGBM LambdaMART, and FastAPI, benchmarked under a strict zero-leakage chronological evaluation protocol on MovieLens-100K."
+      }
+    },
+    {
+      "name": "hybrid-agentic-rag",
+      "fullName": "rohitl30/hybrid-agentic-rag",
+      "url": "https://github.com/rohitl30/hybrid-agentic-rag",
+      "description": "LangGraph + LangChain hybrid agentic RAG (BM25 + dense RRF, reranking, citation verification, abstention, evals, FastAPI, Streamlit, Docker, Colab GPU quant notebook).",
+      "topics": [
+        "agentic-ai",
+        "bm25",
+        "fastapi",
+        "information-retrieval",
+        "langchain",
+        "langgraph",
+        "llm-evaluation",
+        "python",
+        "rag",
+        "streamlit"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-24T03:33:32Z",
+      "pushedAt": "2026-12-24T03:54:20Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/hybrid-agentic-rag/actions/runs/51504404489"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "A production-oriented Agentic Retrieval-Augmented Generation (RAG) system orchestrated with LangGraph and LangChain Core, combining lexical BM25 and dense vector retrieval via Reciprocal Rank Fusion (RRF), cross-feature \u2026"
+      }
+    },
+    {
+      "name": "clausewar-drex",
+      "fullName": "rohitl30/clausewar-drex",
+      "url": "https://github.com/rohitl30/clausewar-drex",
+      "description": "Sub-second multi-agent procurement negotiation swarm built with Drex calibrated decision models, Nace Document Intelligence (NDI), and Streamlit.",
+      "topics": [
+        "ai-agents",
+        "document-intelligence",
+        "drex",
+        "hackathon",
+        "multi-agent-systems",
+        "procurement",
+        "python",
+        "streamlit"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-11-14T21:05:26Z",
+      "pushedAt": "2026-12-24T03:39:39Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Built for Drexathon: Nace AI's Decision Model Hackathon \u00d7 Adobe EDU"
+      }
+    },
+    {
+      "name": "Tesla-Model-3-Autopilot-On-road-Data",
+      "fullName": "rohitl30/Tesla-Model-3-Autopilot-On-road-Data",
+      "url": "https://github.com/rohitl30/Tesla-Model-3-Autopilot-On-road-Data",
+      "description": "End-to-end MySQL relational warehouse (15 tables, 1.32M+ samples) and Flask + Plotly DriveLab BI dashboard analyzing U.S. DOE Tesla Model 3 Autopilot telemetry.",
+      "topics": [
+        "autopilot",
+        "dashboard",
+        "data-engineering",
+        "flask",
+        "mysql",
+        "plotly",
+        "sql",
+        "telemetry"
+      ],
+      "language": "SQL",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-10-05T02:13:55Z",
+      "pushedAt": "2026-12-24T03:39:28Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "DATA 201 Final Group Project \u2014 San Jos\u00e9 State University"
+      }
+    },
+    {
+      "name": "EDA-agent",
+      "fullName": "rohitl30/EDA-agent",
+      "url": "https://github.com/rohitl30/EDA-agent",
+      "description": "CLI agent automating a 6-Act exploratory data analysis pipeline for PDF, CSV, and Excel files \u2014 outputs stats, tests, charts, Decision Tables, and optional Claude synthesis.",
+      "topics": [
+        "anthropic-claude",
+        "automation",
+        "cli",
+        "data-analysis",
+        "eda",
+        "exploratory-data-analysis",
+        "python",
+        "scipy"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-11-26T20:27:19Z",
+      "pushedAt": "2026-12-24T03:39:20Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Give it a PDF, CSV, TSV, Excel, or ODS file and get a complete, model-ready EDA report: summary stats, hypothesis tests, publication-ready PNG charts, a preprocessing Decision Table, and cleaned CSV tables."
+      }
+    },
+    {
+      "name": "databricks_bootcamp_26",
+      "fullName": "rohitl30/databricks_bootcamp_26",
+      "url": "https://github.com/rohitl30/databricks_bootcamp_26",
+      "description": "Databricks Data Lakehouse implementing Bronze, Silver, and Gold medallion ETL pipelines in PySpark, Spark SQL, and Delta Lake with orchestrated notebooks.",
+      "topics": [
+        "data-engineering",
+        "data-lakehouse",
+        "databricks",
+        "delta-lake",
+        "etl",
+        "medallion-architecture",
+        "pyspark",
+        "spark-sql"
+      ],
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-03-22T14:50:54Z",
+      "pushedAt": "2026-12-24T03:39:11Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": true,
+        "excerpt": "End-to-end Databricks Data Lakehouse implementing Bronze \u2192 Silver \u2192 Gold Medallion Architecture with PySpark, Spark SQL, Delta Lake, and orchestrated Databricks notebooks to transform raw ERP and CRM source files into an\u2026"
+      }
+    },
+    {
+      "name": "sql-data-warehouse-project",
+      "fullName": "rohitl30/sql-data-warehouse-project",
+      "url": "https://github.com/rohitl30/sql-data-warehouse-project",
+      "description": "Modern SQL Server (T-SQL) data warehouse unifying ERP & CRM feeds via Bronze\u2013Silver\u2013Gold medallion ETL, dimensional star-schema modeling, and data quality tests.",
+      "topics": [
+        "data-engineering",
+        "data-modeling",
+        "data-warehouse",
+        "etl",
+        "medallion-architecture",
+        "sql-server",
+        "star-schema",
+        "t-sql"
+      ],
+      "language": "TSQL",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-01-21T19:02:42Z",
+      "pushedAt": "2026-12-24T03:39:00Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": true,
+        "excerpt": "An end-to-end SQL Server (T-SQL) Data Warehouse consolidating ERP and CRM source feeds through a Bronze \u2192 Silver \u2192 Gold Medallion Architecture, complete with automated ETL stored procedures, data quality checks, architec\u2026"
+      }
+    },
+    {
+      "name": "Customer-Churn-analysis",
+      "fullName": "rohitl30/Customer-Churn-analysis",
+      "url": "https://github.com/rohitl30/Customer-Churn-analysis",
+      "description": "Exploratory data analysis of 7,043 telecom customers uncovering churn drivers across contract terms, payment methods, tenure, and add-on services using Python and Seaborn.",
+      "topics": [
+        "customer-churn",
+        "data-analytics",
+        "eda",
+        "matplotlib",
+        "pandas",
+        "python",
+        "seaborn",
+        "telecom"
+      ],
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-05-08T08:48:43Z",
+      "pushedAt": "2026-12-24T03:38:44Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": true,
+        "excerpt": "Exploratory data analysis (EDA) of 7,043 telecom customers using Python, Pandas, Matplotlib, and Seaborn to uncover churn patterns across contract terms, payment methods, customer tenure, demographics, and subscribed ser\u2026"
+      }
+    },
+    {
+      "name": "claudewar-drex",
+      "fullName": "rohitl30/claudewar-drex",
+      "url": "https://github.com/rohitl30/claudewar-drex",
+      "description": "Your intern with a two-part brain: a small model does the work, a fast one watches every turn and catches loops, risky tool calls and context overflow.",
+      "topics": [],
+      "language": "Python",
+      "stars": 0,
+      "isFork": true,
+      "createdAt": "2026-11-14T23:35:51Z",
+      "pushedAt": "2026-11-14T23:49:40Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": false,
+        "excerpt": "Small models make keen but shaky interns: they loop, cut replies short, send malformed tool calls, overflow their"
+      }
+    },
+    {
+      "name": "anand-frontend",
+      "fullName": "rohitl30/anand-frontend",
+      "url": "https://github.com/rohitl30/anand-frontend",
+      "description": "",
+      "topics": [],
+      "language": "JavaScript",
+      "stars": 0,
+      "isFork": true,
+      "createdAt": "2024-08-07T17:17:15Z",
+      "pushedAt": "2024-08-15T14:00:09Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": false,
+        "excerpt": "This project was bootstrapped with Create React App."
+      }
+    },
+    {
+      "name": "neuberg",
+      "fullName": "rohitl30/neuberg",
+      "url": "https://github.com/rohitl30/neuberg",
+      "description": "Responsive healthcare diagnostics web interface built with React 18 and custom CSS.",
+      "topics": [
+        "css",
+        "frontend",
+        "healthcare",
+        "javascript",
+        "react"
+      ],
+      "language": "JavaScript",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2024-08-04T12:57:22Z",
+      "pushedAt": "2024-08-07T08:00:38Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": false,
+        "excerpt": null
+      }
+    },
+    {
+      "name": "Pricemonitoring",
+      "fullName": "rohitl30/Pricemonitoring",
+      "url": "https://github.com/rohitl30/Pricemonitoring",
+      "description": "Full-stack e-commerce price tracking web app using Flask REST APIs, MongoDB, BeautifulSoup scraping, and Excel catalog ingestion.",
+      "topics": [
+        "beautifulsoup",
+        "flask",
+        "mongodb",
+        "price-monitoring",
+        "python",
+        "web-scraping"
+      ],
+      "language": "CSS",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2024-04-17T18:02:00Z",
+      "pushedAt": "2024-05-18T09:23:52Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": false,
+        "excerpt": null
+      }
+    },
+    {
+      "name": "nano-demo-calculator-app",
+      "fullName": "rohitl30/nano-demo-calculator-app",
+      "url": "https://github.com/rohitl30/nano-demo-calculator-app",
+      "description": "Demo app to test and get used to the demo envrionment",
+      "topics": [],
+      "language": "Other",
+      "stars": 0,
+      "isFork": true,
+      "createdAt": "2023-07-14T11:46:14Z",
+      "pushedAt": "2023-07-14T13:14:03Z",
+      "ci": {
+        "status": null,
+        "conclusion": null,
+        "url": null
+      },
+      "readme": {
+        "hasResults": false,
+        "hasLimitations": false,
+        "excerpt": "At Sahaj, tech consultants operate at the intersection between engineering and art. Simply put, they are artisans who take on complex engineering problems in the software industry across a wide spectrum of domains. Their\u2026"
+      }
+    }
+  ]
+}
