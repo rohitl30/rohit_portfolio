@@ -169,7 +169,7 @@ def build_feed(username: str, include_readme_meta: bool = True) -> dict:
 
     return {
         "username": username,
-        "schedule": "Daily at 10:00 PM PST (cron: 0 6 * * * UTC)",
+        "schedule": "Daily at ~10:17 PM PST (cron: 17 6 * * * UTC)",
         "lastSyncedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stats": {
             "publicRepos": len(entries),
