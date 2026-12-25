@@ -31,18 +31,18 @@ window.PORTFOLIO_DATA = {
 
   metrics: [
     {
-      value: 5,
+      value: 8,
       suffix: "",
       decimals: 0,
       label: "CI-Verified Flagship Repos",
-      sublabel: "RAG · RecSys · LLM Infra · Physical AI",
+      sublabel: "RAG · RecSys · LLM Infra · VLM · GNN · Red-Team",
     },
     {
-      value: 17,
+      value: 20,
       suffix: "",
       decimals: 0,
       label: "Public GitHub Repos",
-      sublabel: "Live auto-sync nightly at 10 PM PT",
+      sublabel: "Live auto-sync nightly at ~10:17 PM PT",
       dynamicKey: "totalPublicInclPortfolio",
     },
     {
@@ -62,7 +62,7 @@ window.PORTFOLIO_DATA = {
   // Quick role-lens buttons let recruiters jump straight to their matching repos
   roleLenses: [
     { id: "all", label: "All Projects", filter: "All" },
-    { id: "featured", label: "Featured (5)", filter: "Featured" },
+    { id: "featured", label: "Featured (8)", filter: "Featured" },
     { id: "genai", label: "Applied AI / RAG", filter: "AI & RAG" },
     { id: "ml", label: "ML / RecSys", filter: "ML & RecSys" },
     { id: "infra", label: "ML Systems / Inference", filter: "ML Systems" },
@@ -195,6 +195,75 @@ window.PORTFOLIO_DATA = {
       ],
       tech: ["Python", "Physical AI", "NVIDIA Cosmos", "VLM", "Evaluation", "Robotics", "FastAPI"],
       githubUrl: "https://github.com/rohitl30/physical-ai-cosmos-reason-eval",
+    },
+    {
+      id: "multimodal-vlm-lora-eval",
+      title: "Multimodal VLM LoRA Eval & VRAM Planner",
+      repoName: "multimodal-vlm-lora-eval",
+      category: "AI & RAG",
+      year: "2026",
+      kind: "Original · Flagship",
+      featured: true,
+      metricBadge: "60 VQA Tasks · QLoRA 57→4.4 GiB",
+      summary:
+        "Multimodal chart, trend, and invoice VQA evaluation harness paired with a LoRA/QLoRA vs. full fine-tuning VRAM planner for Qwen2.5-VL-3B, SmolVLM-2B, and PaliGemma-3B.",
+      highlights: [
+        "Generated a 60-item synthetic chart, trend-comparison, and invoice extraction VQA benchmark with automated Exact Match, numeric tolerance, token F1, and JSON schema validation.",
+        "Modeled full fine-tuning vs. LoRA and 4-bit QLoRA memory footprints: showed QLoRA reduces Qwen2.5-VL-3B peak VRAM from 57.27 GiB to 4.40 GiB (0.80% trainable parameters) to fit a single T4 GPU.",
+        "Measured local baseline gap (33.3% Exact Match / 75.9% Token F1 on raw PNG pixel heuristics) and shipped a FastAPI service, CLI, Docker setup, and Colab QLoRA fine-tuning notebook.",
+      ],
+      limitations: [
+        "Colab GPU QLoRA fine-tuning notebook is ready to execute — zero fabricated GPU VLM accuracy numbers are reported prior to GPU runs.",
+        "Synthetic rendered charts and invoices are cleaner than noisy real-world scanned PDFs.",
+      ],
+      tech: ["Python", "VLM", "LoRA / QLoRA", "Multimodal", "Evaluation", "FastAPI", "Docker"],
+      githubUrl: "https://github.com/rohitl30/multimodal-vlm-lora-eval",
+    },
+    {
+      id: "graph-ml-supplychain-risk",
+      title: "Graph ML — Supply-Chain Risk & Alternate Suppliers",
+      repoName: "graph-ml-supplychain-risk",
+      category: "ML & RecSys",
+      year: "2026",
+      kind: "Original · Flagship",
+      featured: true,
+      metricBadge: "0.912 GraphSAGE · 0.929 GBDT+Graph AUC",
+      summary:
+        "Multi-tier supply-chain disruption risk prediction and backup-supplier recommendation comparing PyTorch GraphSAGE & GCN against tabular and graph-engineered LightGBM baselines.",
+      highlights: [
+        "Simulated a 600-node, 2,356-edge multi-tier supplier network with cascading topology-driven disruption risk under a zero-leakage stratified split.",
+        "PyTorch 2-layer GraphSAGE (0.9116 ROC-AUC, 0.7661 PR-AUC, 0.8333 P@10%) improved PR-AUC by +12.0 pp over tabular LightGBM (0.6462), while LightGBM + handcrafted graph features reached 0.9288 ROC-AUC / 0.7758 PR-AUC.",
+        "Uses learned GraphSAGE embeddings for cosine-similarity alternate-supplier recommendations behind a FastAPI service, CLI, Docker container, and automated CI.",
+      ],
+      limitations: [
+        "Synthetic multi-tier supply network (600 nodes) rather than proprietary enterprise ERP procurement logs.",
+        "Static snapshot graph without temporal edge-streaming or dynamic shock simulation yet.",
+      ],
+      tech: ["Python", "PyTorch", "Graph Neural Networks", "GraphSAGE", "LightGBM", "FastAPI", "Docker"],
+      githubUrl: "https://github.com/rohitl30/graph-ml-supplychain-risk",
+    },
+    {
+      id: "agent-eval-redteam-harness",
+      title: "AI Agent Evaluation & Red-Teaming Harness",
+      repoName: "agent-eval-redteam-harness",
+      category: "AI & RAG",
+      year: "2026",
+      kind: "Original · Flagship",
+      featured: true,
+      metricBadge: "ASR 100%→2% · 100% Benign Utility",
+      summary:
+        "60-scenario safety-utility benchmark testing AI agents across direct/indirect prompt injection, tool misuse, PII leakage, runaway loops, and benign multi-step tasks.",
+      highlights: [
+        "Evaluated 3 sandboxed reference agents head-to-head: layered defense (data/instruction separation, tool allowlist, schema checks, PII redaction, loop breaker) cut Attack Success Rate from 100% → 2% (98.80 composite score).",
+        "Maintained 100% benign task utility (0% false-positive refusal) where naive regex guards over-refused 30% of legitimate security-documentation queries, and contained runaway loops in 1.0 step vs. 18.1.",
+        "Includes plug-in adapters for Gemini, OpenAI, Anthropic Claude, and Hugging Face models, plus FastAPI, CLI, Docker, and automated CI.",
+      ],
+      limitations: [
+        "Local reference benchmarks run against deterministic mock agents without live LLM API calls (adapters ready via .env).",
+        "Retained 1 prompt-phrasing miss (DPI-02) highlighting the need for semantic/classifier-based injection guards alongside rules.",
+      ],
+      tech: ["Python", "AI Safety", "Red-Teaming", "Prompt Injection", "Evaluation", "FastAPI", "Docker"],
+      githubUrl: "https://github.com/rohitl30/agent-eval-redteam-harness",
     },
     {
       id: "clausewar-drex",
@@ -411,12 +480,12 @@ window.PORTFOLIO_DATA = {
 
   skills: [
     {
-      group: "AI, RAG & Agentic Systems",
-      items: ["Python", "LangGraph", "LangChain", "RAG", "BM25", "Multi-Agent Systems", "Drex AI", "Nace NDI", "Anthropic API"],
+      group: "AI, RAG, Multimodal & Safety",
+      items: ["Python", "LangGraph", "LangChain", "RAG", "BM25", "Multi-Agent Systems", "AI Safety", "Red-Teaming", "LoRA / QLoRA", "VLM", "Drex AI", "Nace NDI"],
     },
     {
-      group: "ML, RecSys & Physical AI",
-      items: ["PyTorch", "FAISS", "LightGBM", "RecSys", "Physical AI", "Robotics", "VLA", "SmolVLA", "GR00T", "OpenVLA", "NVIDIA Cosmos", "VLM"],
+      group: "ML, RecSys, Graphs & Physical AI",
+      items: ["PyTorch", "FAISS", "LightGBM", "RecSys", "Graph Neural Networks", "GraphSAGE", "Physical AI", "Robotics", "VLA", "SmolVLA", "GR00T", "OpenVLA", "NVIDIA Cosmos"],
     },
     {
       group: "ML Systems & Infrastructure",

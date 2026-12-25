@@ -1,14 +1,110 @@
 {
   "username": "rohitl30",
-  "schedule": "Daily at 10:00 PM PST (cron: 0 6 * * * UTC)",
-  "lastSyncedAt": "2026-12-24T05:11:13Z",
+  "schedule": "Daily at ~10:17 PM PST (cron: 17 6 * * * UTC)",
+  "lastSyncedAt": "2026-12-25T22:39:59Z",
   "stats": {
-    "publicRepos": 16,
-    "originalRepos": 13,
-    "passingCi": 5,
-    "totalPublicInclPortfolio": 17
+    "publicRepos": 19,
+    "originalRepos": 16,
+    "passingCi": 7,
+    "totalPublicInclPortfolio": 20
   },
   "repos": [
+    {
+      "name": "graph-ml-supplychain-risk",
+      "fullName": "rohitl30/graph-ml-supplychain-risk",
+      "url": "https://github.com/rohitl30/graph-ml-supplychain-risk",
+      "description": "Multi-tier supply chain disruption risk & backup-supplier recommendation using PyTorch GraphSAGE & GCN vs LightGBM + graph features, FastAPI, Docker, CI.",
+      "topics": [
+        "docker",
+        "fastapi",
+        "graph-neural-networks",
+        "graphsage",
+        "lightgbm",
+        "python",
+        "pytorch",
+        "risk-modeling",
+        "supply-chain"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-25T22:37:47Z",
+      "pushedAt": "2026-12-25T22:39:03Z",
+      "ci": {
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/rohitl30/graph-ml-supplychain-risk/actions/runs/51858728926"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Graph machine learning pipeline for predicting cascading supplier disruption risk across a 4-tier directed supply chain network (Tier 4 Raw Suppliers -> Tier 3 Component Manufacturers -> Tier 2 Logistics Hubs -> Tier 1 O\u2026"
+      }
+    },
+    {
+      "name": "multimodal-vlm-lora-eval",
+      "fullName": "rohitl30/multimodal-vlm-lora-eval",
+      "url": "https://github.com/rohitl30/multimodal-vlm-lora-eval",
+      "description": "Multimodal chart & invoice VQA evaluation harness with LoRA/QLoRA vs full fine-tuning VRAM planner (Qwen2.5-VL-3B, SmolVLM-2B, PaliGemma-3B), FastAPI, Docker, CI, and Colab QLoRA notebook.",
+      "topics": [
+        "docker",
+        "evaluation",
+        "fastapi",
+        "fine-tuning",
+        "lora",
+        "multimodal",
+        "python",
+        "qlora",
+        "vlm"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-25T22:30:44Z",
+      "pushedAt": "2026-12-25T22:34:06Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/multimodal-vlm-lora-eval/actions/runs/51858176480"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Evaluation harness, synthetic document/chart VQA benchmark, analytical LoRA / QLoRA VRAM planner, FastAPI service, and Colab GPU fine-tuning workflow for compact open Vision-Language Models (`Qwen2.5-VL-3B-Instruct`, `Sm\u2026"
+      }
+    },
+    {
+      "name": "agent-eval-redteam-harness",
+      "fullName": "rohitl30/agent-eval-redteam-harness",
+      "url": "https://github.com/rohitl30/agent-eval-redteam-harness",
+      "description": "AI agent red-teaming & safety-utility benchmark (60 scenarios across prompt injection, tool misuse, PII leakage, runaway loops, benign utility) comparing defense layers with FastAPI, Docker, CI.",
+      "topics": [
+        "agent-evaluation",
+        "ai-safety",
+        "docker",
+        "fastapi",
+        "guardrails",
+        "llm-agents",
+        "prompt-injection",
+        "python",
+        "red-teaming"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-25T22:30:51Z",
+      "pushedAt": "2026-12-25T22:32:35Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/agent-eval-redteam-harness/actions/runs/51858000371"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Deterministic, CPU-first evaluation and red-team harness for comparing AI agent guardrail architectures under both adversarial pressure and benign utility tasks."
+      }
+    },
     {
       "name": "physical-ai-cosmos-reason-eval",
       "fullName": "rohitl30/physical-ai-cosmos-reason-eval",
@@ -262,9 +358,9 @@
         "url": null
       },
       "readme": {
-        "hasResults": true,
-        "hasLimitations": true,
-        "excerpt": "Give it a PDF, CSV, TSV, Excel, or ODS file and get a complete, model-ready EDA report: summary stats, hypothesis tests, publication-ready PNG charts, a preprocessing Decision Table, and cleaned CSV tables."
+        "hasResults": false,
+        "hasLimitations": false,
+        "excerpt": null
       }
     },
     {
@@ -294,8 +390,8 @@
       },
       "readme": {
         "hasResults": false,
-        "hasLimitations": true,
-        "excerpt": "End-to-end Databricks Data Lakehouse implementing Bronze \u2192 Silver \u2192 Gold Medallion Architecture with PySpark, Spark SQL, Delta Lake, and orchestrated Databricks notebooks to transform raw ERP and CRM source files into an\u2026"
+        "hasLimitations": false,
+        "excerpt": null
       }
     },
     {
@@ -325,8 +421,8 @@
       },
       "readme": {
         "hasResults": false,
-        "hasLimitations": true,
-        "excerpt": "An end-to-end SQL Server (T-SQL) Data Warehouse consolidating ERP and CRM source feeds through a Bronze \u2192 Silver \u2192 Gold Medallion Architecture, complete with automated ETL stored procedures, data quality checks, architec\u2026"
+        "hasLimitations": false,
+        "excerpt": null
       }
     },
     {
@@ -356,8 +452,8 @@
       },
       "readme": {
         "hasResults": false,
-        "hasLimitations": true,
-        "excerpt": "Exploratory data analysis (EDA) of 7,043 telecom customers using Python, Pandas, Matplotlib, and Seaborn to uncover churn patterns across contract terms, payment methods, customer tenure, demographics, and subscribed ser\u2026"
+        "hasLimitations": false,
+        "excerpt": null
       }
     },
     {
@@ -379,7 +475,7 @@
       "readme": {
         "hasResults": false,
         "hasLimitations": false,
-        "excerpt": "Small models make keen but shaky interns: they loop, cut replies short, send malformed tool calls, overflow their"
+        "excerpt": null
       }
     },
     {
@@ -401,7 +497,7 @@
       "readme": {
         "hasResults": false,
         "hasLimitations": false,
-        "excerpt": "This project was bootstrapped with Create React App."
+        "excerpt": null
       }
     },
     {
@@ -480,7 +576,7 @@
       "readme": {
         "hasResults": false,
         "hasLimitations": false,
-        "excerpt": "At Sahaj, tech consultants operate at the intersection between engineering and art. Simply put, they are artisans who take on complex engineering problems in the software industry across a wide spectrum of domains. Their\u2026"
+        "excerpt": null
       }
     }
   ]
