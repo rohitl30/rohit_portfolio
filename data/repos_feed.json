@@ -1,14 +1,47 @@
 {
   "username": "rohitl30",
   "schedule": "Daily at ~10:17 PM PST (cron: 17 6 * * * UTC)",
-  "lastSyncedAt": "2026-12-25T22:39:59Z",
+  "lastSyncedAt": "2026-12-26T13:15:34Z",
   "stats": {
-    "publicRepos": 19,
-    "originalRepos": 16,
-    "passingCi": 7,
-    "totalPublicInclPortfolio": 20
+    "publicRepos": 20,
+    "originalRepos": 17,
+    "passingCi": 9,
+    "totalPublicInclPortfolio": 21
   },
   "repos": [
+    {
+      "name": "lakehouse-reliability-observability",
+      "fullName": "rohitl30/lakehouse-reliability-observability",
+      "url": "https://github.com/rohitl30/lakehouse-reliability-observability",
+      "description": "Distributed PySpark Medallion Lakehouse (Bronze-Silver-Gold) with 6-pillar Data Reliability & Observability (Completeness, Freshness, Accuracy, Privacy, Integrity, Reconciliation), Batch vs Streaming benchmarks, Power BI & Tableau BI layer, FastAPI, Docker, CI.",
+      "topics": [
+        "data-engineering",
+        "data-observability",
+        "data-quality",
+        "medallion-architecture",
+        "powerbi",
+        "pyspark",
+        "python",
+        "reconciliation",
+        "streaming",
+        "tableau"
+      ],
+      "language": "Python",
+      "stars": 0,
+      "isFork": false,
+      "createdAt": "2026-12-26T00:50:23Z",
+      "pushedAt": "2026-12-26T00:51:20Z",
+      "ci": {
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/rohitl30/lakehouse-reliability-observability/actions/runs/51873490107"
+      },
+      "readme": {
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "A distributed PySpark Medallion Lakehouse (`Bronze -> Silver -> Gold`) with automated 6-Pillar Data Quality, SHA-256 PII Masking & Leak Detection, Exact Financial & Row-Count Reconciliation, Batch vs. Real-Time Micro-Bat\u2026"
+      }
+    },
     {
       "name": "graph-ml-supplychain-risk",
       "fullName": "rohitl30/graph-ml-supplychain-risk",
@@ -31,8 +64,8 @@
       "createdAt": "2026-12-25T22:37:47Z",
       "pushedAt": "2026-12-25T22:39:03Z",
       "ci": {
-        "status": "in_progress",
-        "conclusion": null,
+        "status": "completed",
+        "conclusion": "success",
         "url": "https://github.com/rohitl30/graph-ml-supplychain-risk/actions/runs/51858728926"
       },
       "readme": {
@@ -358,9 +391,9 @@
         "url": null
       },
       "readme": {
-        "hasResults": false,
-        "hasLimitations": false,
-        "excerpt": null
+        "hasResults": true,
+        "hasLimitations": true,
+        "excerpt": "Give it a PDF, CSV, TSV, Excel, or ODS file and get a complete, model-ready EDA report: summary stats, hypothesis tests, publication-ready PNG charts, a preprocessing Decision Table, and cleaned CSV tables."
       }
     },
     {
@@ -390,8 +423,8 @@
       },
       "readme": {
         "hasResults": false,
-        "hasLimitations": false,
-        "excerpt": null
+        "hasLimitations": true,
+        "excerpt": "End-to-end Databricks Data Lakehouse implementing Bronze \u2192 Silver \u2192 Gold Medallion Architecture with PySpark, Spark SQL, Delta Lake, and orchestrated Databricks notebooks to transform raw ERP and CRM source files into an\u2026"
       }
     },
     {
@@ -421,8 +454,8 @@
       },
       "readme": {
         "hasResults": false,
-        "hasLimitations": false,
-        "excerpt": null
+        "hasLimitations": true,
+        "excerpt": "An end-to-end SQL Server (T-SQL) Data Warehouse consolidating ERP and CRM source feeds through a Bronze \u2192 Silver \u2192 Gold Medallion Architecture, complete with automated ETL stored procedures, data quality checks, architec\u2026"
       }
     },
     {
@@ -452,8 +485,8 @@
       },
       "readme": {
         "hasResults": false,
-        "hasLimitations": false,
-        "excerpt": null
+        "hasLimitations": true,
+        "excerpt": "Exploratory data analysis (EDA) of 7,043 telecom customers using Python, Pandas, Matplotlib, and Seaborn to uncover churn patterns across contract terms, payment methods, customer tenure, demographics, and subscribed ser\u2026"
       }
     },
     {
@@ -475,7 +508,7 @@
       "readme": {
         "hasResults": false,
         "hasLimitations": false,
-        "excerpt": null
+        "excerpt": "Small models make keen but shaky interns: they loop, cut replies short, send malformed tool calls, overflow their"
       }
     },
     {
@@ -497,7 +530,7 @@
       "readme": {
         "hasResults": false,
         "hasLimitations": false,
-        "excerpt": null
+        "excerpt": "This project was bootstrapped with Create React App."
       }
     },
     {
@@ -576,7 +609,7 @@
       "readme": {
         "hasResults": false,
         "hasLimitations": false,
-        "excerpt": null
+        "excerpt": "At Sahaj, tech consultants operate at the intersection between engineering and art. Simply put, they are artisans who take on complex engineering problems in the software industry across a wide spectrum of domains. Their\u2026"
       }
     }
   ]
