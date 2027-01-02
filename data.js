@@ -31,11 +31,11 @@ window.PORTFOLIO_DATA = {
 
   metrics: [
     {
-      value: 8,
+      value: 9,
       suffix: "",
       decimals: 0,
       label: "CI-Verified Flagship Repos",
-      sublabel: "RAG · RecSys · LLM Infra · VLM · GNN · Red-Team",
+      sublabel: "RAG · RecSys · LLM Infra · Lakehouse · Safety",
     },
     {
       value: 20,
@@ -62,7 +62,7 @@ window.PORTFOLIO_DATA = {
   // Quick role-lens buttons let recruiters jump straight to their matching repos
   roleLenses: [
     { id: "all", label: "All Projects", filter: "All" },
-    { id: "featured", label: "Featured (8)", filter: "Featured" },
+    { id: "featured", label: "Featured (9)", filter: "Featured" },
     { id: "genai", label: "Applied AI / RAG", filter: "AI & RAG" },
     { id: "ml", label: "ML / RecSys", filter: "ML & RecSys" },
     { id: "infra", label: "ML Systems / Inference", filter: "ML Systems" },
@@ -264,6 +264,29 @@ window.PORTFOLIO_DATA = {
       ],
       tech: ["Python", "AI Safety", "Red-Teaming", "Prompt Injection", "Evaluation", "FastAPI", "Docker"],
       githubUrl: "https://github.com/rohitl30/agent-eval-redteam-harness",
+    },
+    {
+      id: "lakehouse-reliability-observability",
+      title: "Distributed PySpark Medallion Lakehouse & Data Observability",
+      repoName: "lakehouse-reliability-observability",
+      category: "Data Engineering",
+      year: "2026",
+      kind: "Original · Flagship",
+      featured: true,
+      metricBadge: "99.5% Reliability · $0.00 Variance · 34s Lag",
+      summary:
+        "Distributed PySpark Bronze-Silver-Gold medallion lakehouse comparing batch and micro-batch streaming across 26,550 events with 6-pillar data observability, exact financial reconciliation, and Power BI / Tableau BI assets.",
+      highlights: [
+        "Benchmarked batch vs. micro-batch streaming in PySpark: streaming cut freshness lag from 4,344s to 34.2s and lifted overall 6-pillar reliability to 99.51%.",
+        "Enforced completeness, freshness, accuracy, privacy (zero raw PII leaks across 42,600 fields), integrity (zero duplicates), and exact row and dollar reconciliation ($0.00 variance across $37.8M orders & $37.5M payments).",
+        "Ships Power BI DAX measures, PowerQuery M loader, Tableau KPIs, FastAPI observability endpoints, Streamlit dashboard, Docker, and automated CI.",
+      ],
+      limitations: [
+        "Runs on local Spark[*] with pyarrow persistence on Windows rather than a multi-node cloud EMR/Databricks cluster.",
+        "Synthetic e-commerce/fintech event generator rather than live Kafka broker ingestion.",
+      ],
+      tech: ["Python", "PySpark", "Spark SQL", "ETL", "Data Quality", "Power BI", "Tableau", "FastAPI"],
+      githubUrl: "https://github.com/rohitl30/lakehouse-reliability-observability",
     },
     {
       id: "clausewar-drex",
